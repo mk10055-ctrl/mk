@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>نموذج تقييم - ملتقى الشهادات الاحترافية الأول 2026</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: linear-gradient(135deg, #f5f7fc 0%, #eef2f7 100%);
+            font-family: 'Cairo', 'Tahoma', 'Segoe UI', sans-serif;
+            padding: 2rem 1rem;
+            color: #1e2a3e;
+        }
+
+        @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap');
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .form-card {
+            background: #ffffff;
+            border-radius: 2rem;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.3);
+            overflow: hidden;
+        }
+
+        .header {
+            background: #0a2540;
+            padding: 1.8rem 2rem;
+            text-align: center;
+            border-bottom: 5px solid #e6b422;
+        }
+
+        .logo-area {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .logo-icon {
+            font-size: 2.8rem;
+            background: #e6b422;
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #0a2540;
+            font-weight: 900;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        .logo-text {
+            font-size: 2rem;
+            font-weight: 800;
+            color: #ffffff;
+        }
+
+        .logo-text span {
+            color: #e6b422;
+        }
+
+        .event-title {
+            color: rgba(255,255,255,0.9);
+            margin-top: 0.8rem;
+            font-size: 1rem;
+        }
+
+        .motivation {
+            background: #fef7e0;
+            padding: 1.2rem;
+            text-align: center;
+            border-right: 8px solid #e6b422;
+            border-left: 8px solid #e6b422;
+            margin: 1.5rem 2rem;
+            border-radius: 60px;
+            font-weight: 700;
+            font-size: 1.2rem;
+            color: #2c3e4e;
+        }
+
+        .form-content {
+            padding: 2rem;
+        }
+
+        .dropdown-group {
+            margin-bottom: 2rem;
+        }
+
+        label {
+            font-weight: 700;
+            display: block;
+            margin-bottom: 0.6rem;
+            font-size: 1rem;
+            color: #0a2540;
+        }
+
+        select, input, textarea {
+            width: 100%;
+            padding: 0.9rem 1rem;
+            font-size: 1rem;
+            font-family: 'Cairo', sans-serif;
+            border: 2px solid #e2e8f0;
+            border-radius: 1.2rem;
+            background: #ffffff;
+            transition: all 0.2s;
+        }
+
+        select:focus, input:focus, textarea:focus {
+            outline: none;
+            border-color: #e6b422;
+            box-shadow: 0 0 0 3px rgba(230,180,34,0.2);
+        }
+
+        .inline-fields {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+            margin-bottom: 1.5rem;
+        }
+        .inline-fields > div {
+            flex: 1;
+        }
+
+        .criteria-section {
+            margin-top: 1.5rem;
+            animation: fadeIn 0.4s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px);}
+            to { opacity: 1; transform: translateY(0);}
+        }
+
+        .criteria-card {
+            background: #f9fafc;
+            border-radius: 1.2rem;
+            padding: 1rem;
+            margin-bottom: 1rem;
+            border: 1px solid #eef2f6;
+        }
+
+        .criteria-question {
+            font-weight: 700;
+            margin-bottom: 0.8rem;
+            color: #1f3a4b;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .num-badge {
+            background: #e6b422;
+            width: 28px;
+            height: 28px;
+            border-radius: 30px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            color: #0a2540;
+            font-size: 0.85rem;
+        }
+
+        .rating-scale {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            justify-content: space-between;
+        }
+
+        .rating-option {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 5px;
+            flex: 1;
+            min-width: 55px;
+            cursor: pointer;
+        }
+
+        .rating-option input {
+            transform: scale(1.1);
+            cursor: pointer;
+            accent-color: #e6b422;
+            width: auto;
+        }
+
+        .rating-option label {
+            font-weight: 500;
+            font-size: 0.7rem;
+            color: #4a627a;
+            margin: 0;
+        }
+
+        .notes-area {
+            margin: 1.8rem 0;
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        .submit-btn {
+            background: #0a2540;
+            color: white;
+            border: none;
+            padding: 1rem;
+            font-size: 1.2rem;
+            font-weight: 700;
+            border-radius: 3rem;
+            width: 100%;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-top: 1rem;
+        }
+
+        .submit-btn:hover {
+            background: #e6b422;
+            color: #0a2540;
+            transform: translateY(-3px);
+        }
+
+        .optional-badge {
+            font-size: 0.7rem;
+            color: #e6b422;
+            background: #fef5e0;
+            padding: 0.2rem 0.7rem;
+            border-radius: 30px;
+            margin-right: 8px;
+            font-weight: normal;
+        }
+
+        .footer-note {
+            text-align: center;
+            font-size: 0.75rem;
+            color: #7c8b9c;
+            margin-top: 1.5rem;
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="form-card">
+        <div class="header">
+            <div class="logo-area">
+                             <div class="logo-text">أكاديمية <span>الحنطي</span></div>
+            </div>
+            <div class="event-title">تقييم ملتقى الشهادات الاحترافية الأول 2026 – جامعة القصيم</div>
+        </div>
+
+        <div class="motivation">
+            🌟 برؤيتكم نرتقي بمسيرة الاحتراف... شاركونا تقييمكم الصادق بعناية 🌟
+        </div>
+
+        <div class="form-content">
+            <!-- حقول اختيارية (اسم + جوال) -->
+            <div class="inline-fields">
+                <div>
+                    <label>👤 اسم المشارك (اختياري) <span class="optional-badge">غير مطلوب</span></label>
+                    <input type="text" id="participantName" placeholder="مثال: أحمد بن محمد">
+                </div>
+                <div>
+                    <label>📞 رقم الجوال (اختياري) <span class="optional-badge">غير مطلوب</span></label>
+                    <input type="tel" id="participantPhone" placeholder="05xxxxxxxx">
+                </div>
+            </div>
+
+            <!-- القائمة المنسدلة لاختيار نوع التقييم -->
+            <div class="dropdown-group">
+                <label>📋 معايير التقييم</label>
+                <select id="evalType">
+                    <option value="corners">🏢 أركان المعرض (10 نقاط تقييم)</option>
+                    <option value="workshops">🎓 ورش العمل والدورات التدريبية (10 نقاط)</option>
+                </select>
+            </div>
+
+            <!-- حاوية الأسئلة الديناميكية -->
+            <div id="dynamicCriteria"></div>
+
+            <!-- ملاحظات عامة -->
+            <div class="notes-area">
+                <label>📝 ملاحظات عامة (مقترحات، تعليقات إضافية)</label>
+                <textarea id="generalNotes" placeholder="اكتب هنا أي ملاحظات إضافية حول التنظيم، المحتوى، المرافق، أو أي اقتراح للتطوير..."></textarea>
+            </div>
+
+            <button class="submit-btn" id="submitEval">💾 إرسال التقييم</button>
+            <div class="footer-note">شكراً لمساهمتكم في تطوير ملتقى الشهادات الاحترافية الأول 2026 بجامعة القصيم</div>
+        </div>
+    </div>
+</div>
+
+<script>
+    // =========== 10 أسئلة لأركان المعرض ===========
+    const cornersCriteria = [
+        "سهولة الوصول إلى موقع الأركان ووضوح اللوحات الإرشادية",
+        "تنظيم الأركان وترتيبها وعدم الازدحام",
+        "جودة المحتوى المعروض في كل ركن (دقة المعلومات وحداثتها)",
+        "جاذبية العرض البصري (الألوان، الإضاءة، الوسائل التفاعلية)",
+        "استجابة القائمين على الأركان للاستفسارات (حسن الاستقبال وسرعة الرد)",
+        "الشرح الاحترافي للمحتوى من قبل منسقي الركن",
+        "مدى توفر المواد الترويجية أو النشرات المساعدة",
+        "مرونة التنقل بين الأركان المختلفة (المسارات، التوجيه)",
+        "التكامل بين الركن والهوية البصرية للملتقى",
+        "الانطباع العام عن جودة وإتقان أركان المعرض"
+    ];
+
+    // =========== 10 أسئلة لورش العمل والفعاليات التدريبية ===========
+    const workshopsCriteria = [
+        "تنظيم الورشة والالتزام بالزمن المحدد (بداية ونهاية)",
+        "جودة المواد التدريبية المقدمة (العروض، المطبوعات، الأدوات)",
+        "مهارات المدرب في العرض والتواصل (الوضوح، لغة الجسد، جذب الانتباه)",
+        "مدى استجابة المدرب لأسئلة المشاركين وتفاعله معهم",
+        "وضوح الشرح وقدرة المدرب على تبسيط المفاهيم",
+        "تنوع الأنشطة التطبيقية والتدريبات داخل الورشة",
+        "فعالية الوسائل التقنية المستخدمة (شاشات، سبورات، أدوات تفاعلية)",
+        "التفاعل والمشاركة بين الحضور داخل الورشة",
+        "مدى تحقيق الورشة للأهداف المعلنة منها",
+        "الراحة العامة (تكييف، مقاعد، إضاءة مناسبة) وجودة الصوت"
+    ];
+
+    // دالة إنشاء خيارات التقييم (1-5) بدون تحديد قيمة افتراضية
+    function generateRatingOptions(idx) {
+        const ratings = [
+            {val:1, label:"ضعيف جداً"},
+            {val:2, label:"ضعيف"},
+            {val:3, label:"متوسط"},
+            {val:4, label:"جيد جداً"},
+            {val:5, label:"ممتاز"}
+        ];
+        let html = '';
+        ratings.forEach(r => {
+            html += `
+                <div class="rating-option">
+                    <input type="radio" name="criteria_${idx}" value="${r.val}" id="q_${idx}_${r.val}">
+                    <label for="q_${idx}_${r.val}">${r.label}</label>
+                </div>
+            `;
+        });
+        return html;
+    }
+
+    // عرض الأسئلة بناءً على النوع المختار
+    function renderCriteria(type) {
+        const container = document.getElementById('dynamicCriteria');
+        const criteriaList = type === 'corners' ? cornersCriteria : workshopsCriteria;
+        const sectionTitle = type === 'corners' 
+            ? '🏛️ تقييم أركان المعرض (10 معايير)'
+            : '🛠️ تقييم ورش العمل والدورات التدريبية (10 معايير)';
+        
+        let html = `<div class="criteria-section"><h3 style="margin-bottom:1.2rem;">${sectionTitle}</h3>`;
+        criteriaList.forEach((crit, i) => {
+            html += `
+                <div class="criteria-card">
+                    <div class="criteria-question">
+                        <span class="num-badge">${i+1}</span>
+                        <span>${crit}</span>
+                    </div>
+                    <div class="rating-scale">
+                        ${generateRatingOptions(i)}
+                    </div>
+                </div>
+            `;
+        });
+        html += `</div>`;
+        container.innerHTML = html;
+    }
+
+    // التحقق من اكتمال جميع الأسئلة (الإلزامية فقط للتقييم)
+    function isAllCriteriaRated(type) {
+        const criteriaLength = (type === 'corners') ? cornersCriteria.length : workshopsCriteria.length;
+        for (let i = 0; i < criteriaLength; i++) {
+            const radios = document.getElementsByName(`criteria_${i}`);
+            let checked = false;
+            for (let r of radios) {
+                if (r.checked) {
+                    checked = true;
+                    break;
+                }
+            }
+            if (!checked) return false;
+        }
+        return true;
+    }
+
+    // جمع نتائج التقييم
+    function collectRatings(type) {
+        const criteriaList = (type === 'corners') ? cornersCriteria : workshopsCriteria;
+        let results = [];
+        for (let i = 0; i < criteriaList.length; i++) {
+            const radios = document.getElementsByName(`criteria_${i}`);
+            let selectedVal = null;
+            for (let r of radios) {
+                if (r.checked) {
+                    selectedVal = parseInt(r.value);
+                    break;
+                }
+            }
+            results.push({ question: criteriaList[i], rating: selectedVal });
+        }
+        return results;
+    }
+
+    // حدث تغيير القائمة المنسدلة
+    const selectEl = document.getElementById('evalType');
+    selectEl.addEventListener('change', function() {
+        renderCriteria(this.value);
+    });
+
+    // عند تحميل الصفحة: عرض أركان المعرض افتراضياً
+    window.addEventListener('DOMContentLoaded', () => {
+        renderCriteria('corners');
+    });
+
+    // زر الإرسال
+    document.getElementById('submitEval').addEventListener('click', function() {
+        const type = selectEl.value;
+        const typeName = (type === 'corners') ? 'أركان المعرض' : 'ورش العمل والدورات التدريبية';
+        
+        // التحقق من اكتمال أسئلة التقييم (إلزامي)
+        if (!isAllCriteriaRated(type)) {
+            alert("❌ الرجاء إكمال تقييم جميع النقاط العشرة (من 1 إلى 5) لكل معيار قبل الإرسال.");
+            return;
+        }
+        
+        // الحصول على البيانات (اسم المشارك وجوال اختياري)
+        const participantName = document.getElementById('participantName').value.trim();
+        const participantPhone = document.getElementById('participantPhone').value.trim();
+        const generalNotes = document.getElementById('generalNotes').value.trim();
+        
+        // جمع التقييمات
+        const ratings = collectRatings(type);
+        const sum = ratings.reduce((acc, cur) => acc + cur.rating, 0);
+        const avg = (sum / ratings.length).toFixed(2);
+        
+        // بناء رسالة التقرير
+        let message = `✅ تم استلام تقييمك للملتقى\n`;
+        message += `نوع التقييم: ${typeName}\n`;
+        if (participantName !== '') message += `الاسم: ${participantName}\n`;
+        if (participantPhone !== '') message += `الجوال: ${participantPhone}\n`;
+        message += `عدد المعايير: ${ratings.length}\n`;
+        message += `المتوسط العام: ${avg} / 5\n\n`;
+        message += `التفاصيل:\n`;
+        ratings.forEach((r, idx) => {
+            let stars = '';
+            for(let s=1; s<=5; s++) stars += (s <= r.rating) ? '★' : '☆';
+            message += `${idx+1}. ${r.question.substring(0, 45)}... : ${r.rating}/5 ${stars}\n`;
+        });
+        if (generalNotes !== '') {
+            message += `\n📝 ملاحظاتك: ${generalNotes}\n`;
+        }
+        message += `\nشكراً لك من أكاديمية الحنطي وجامعة القصيم على تقييمك القيم.`;
+        
+        alert(message);
+        
+        // يمكن إضافة إرسال حقيقي إلى سيرفر هنا إذا أردت، لكن حالياً نكتفي بالتنبيه.
+    });
+</script>
+</body>
+</html>
